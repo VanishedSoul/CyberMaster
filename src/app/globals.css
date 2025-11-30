@@ -1,0 +1,102 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body {
+  height: 100%;
+  width: 100%;
+  overflow-x: hidden; /* <--- THIS FIXES THE HORIZONTAL SCROLL */
+  margin: 0;
+  padding: 0;
+  /* Dark scrollbar for Firefox */
+  scrollbar-width: thin;
+  scrollbar-color: #333333 #0a0a0a;
+}
+
+/* Custom Scrollbar for Chrome, Edge, and Safari */
+::-webkit-scrollbar {
+  width: 10px; /* Width of the vertical scrollbar */
+}
+
+::-webkit-scrollbar-track {
+  background: #0a0a0a; /* Color of the tracking area (dark background) */
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: #333333; /* Color of the scroll thumb */
+  border-radius: 5px; /* Rounded corners */
+  border: 2px solid #0a0a0a; /* Creates padding around thumb */
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: #555555; /* Lighter color on hover */
+}
+
+body {
+  color: white;
+  /* This is your animated background */
+  background: linear-gradient(
+    -45deg,
+    #0a0a0a, /* Dark */
+    #1f1f1f, /* Lighter gray */
+    #050505, /* Darker */
+    #000000  /* Black */
+  );
+  background-size: 400% 400%;
+  animation: gradientBG 15s ease infinite;
+}
+
+/* ... keep your existing keyframes and other styles below ... */
+
+@keyframes gradientBG {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.hero-streak-container { position: relative; isolation: isolate; }
+
+@keyframes marquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+.marquee-track {
+  display: flex;
+  gap: 0;
+  align-items: center;
+  animation: marquee 30s linear infinite;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+.marquee-run {
+  display: flex;
+  gap: 0;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.marquee-track img,
+.marquee-track picture {
+  pointer-events: none;
+}
+
+@layer utilities {
+  /* Adds padding to avoid the iPhone home indicator swipe bar */
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  
+  /* Ensures the section is at least the dynamic height of the viewport */
+  .min-h-dvh {
+    min-height: 100dvh;
+  }
+}
